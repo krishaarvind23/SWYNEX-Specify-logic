@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (reset=0 enable=1 input_a=1 input_b=1),expected_output = 1,observed_output = 1,PASS,Matches row T08 of practice-data.csv where all enable and operand conditions hold
+T02,Missing or empty input (reset=0 enable=1 input_a=1 input_b=NULL),Flag missing value without silent replacement,Input rejected as incomplete (input_b missing; not defaulted to 0),PASS,Verified against Learning Guide rule: do not silently replace missing values
+T03,Constraint violation (reset=1 overriding enable=1 input_a=1 input_b=1),Reset overrides enable/inputs -> expected_output = 0,observed_output = 0,PASS,Matches row T16 of practice-data.csv confirming active-high reset priority
+T04,Constraint violation (non-binary input_a=2),Reject out-of-domain non-binary signal,Input flagged as invalid (violates 1-bit binary {0/1} domain),PASS,Verified against data-dictionary.csv single-bit binary signal definition
